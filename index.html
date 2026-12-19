@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>221 CONNECT, la plateforme d’entraide et de ressources du Sénégal</title>
+<meta name="description" content="221 CONNECT : version de démonstration d’une plateforme sénégalaise d’entraide. Bibliothèque éducative et annonces de documents perdus et retrouvés, avec des données fictives.">
+<meta name="theme-color" content="#123b2a">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="221 CONNECT, version de démonstration">
+<meta property="og:description" content="Bibliothèque éducative et documents perdus et retrouvés au Sénégal. Données fictives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23123b2a'/%3E%3Ctext x='50' y='66' font-size='42' font-weight='800' text-anchor='middle' fill='%23d9ad48' font-family='Arial'%3E221%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f7f8f5;--fg:#252525;--mut:#4d524d;--card:#fff;--line:#d5dad3;--ink:#123b2a;--acc:#1c5a3d;--btn:#123b2a;--btnfg:#f7f8f5;--soft:#e9ece8;--gold:#d9ad48;--hero:#123b2a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f17;--fg:#eef2ec;--mut:#b4bfb6;--card:#16291f;--line:#2b4235;--ink:#eef2ec;--acc:#d9ad48;--btn:#d9ad48;--btnfg:#123b2a;--soft:#1b3226;--hero:#123b2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1f17;--fg:#eef2ec;--mut:#b4bfb6;--card:#16291f;--line:#2b4235;--ink:#eef2ec;--acc:#d9ad48;--btn:#d9ad48;--btnfg:#123b2a;--soft:#1b3226;--hero:#123b2a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 "Plus Jakarta Sans",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;color:var(--ink)}
+p{margin:0}
+.w{max-width:68rem;margin:0 auto;padding:0 1rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:.5rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;letter-spacing:.18em;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.7rem;background:#123b2a;color:var(--gold);font-size:.8rem;letter-spacing:-.02em}
+nav{display:flex;gap:.25rem}
+nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border-radius:.7rem;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--ink)}
+nav a:hover{background:var(--soft)}
+nav a[aria-current]{background:var(--btn);color:var(--btnfg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1.3rem;border:1px solid transparent;border-radius:.8rem;background:var(--btn);color:var(--btnfg);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);color:#123b2a}
+.btn.line{background:transparent;border-color:rgba(247,248,245,.4);color:#f7f8f5}
+.btn.sm{min-height:2.5rem;padding:0 1rem;font-size:.9rem}
+.hero{background:var(--hero);color:#f7f8f5}
+.hero .w{padding-top:4rem;padding-bottom:4.5rem}
+.hero h1{color:#f7f8f5;font-size:clamp(2.2rem,7vw,4rem);font-weight:800;max-width:14ch}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{margin:1.2rem 0 2rem;max-width:36rem;font-size:1.1rem;color:rgba(247,248,245,.88)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+section.s{padding:3.5rem 0}
+.s h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;max-width:30rem}
+.lead{margin-top:.7rem;max-width:36rem;color:var(--mut)}
+.grid{display:grid;gap:1rem;margin-top:1.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.3rem}
+.card h3{font-size:1.1rem;font-weight:800}
+.card p{margin-top:.5rem;color:var(--mut);font-size:.95rem}
+.card.big{border-radius:1.4rem;padding:1.7rem}
+.tag{display:inline-block;margin-top:.7rem;padding:.15rem .65rem;border-radius:99px;background:var(--soft);color:var(--ink);font-size:.8rem;font-weight:600}
+.tag.g{background:var(--gold);color:#123b2a}
+.tag.v{background:#1c5a3d;color:#f7f8f5}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.chips li{padding:.4rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.9rem;font-weight:600;color:var(--ink)}
+.steps{display:grid;gap:1.2rem;margin:1.8rem 0 0;padding:0;list-style:none;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.steps li{counter-increment:s;padding-left:3rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#123b2a;color:var(--gold);font-weight:800}
+.steps b{color:var(--ink)}
+.notice{margin-top:1.5rem;padding:1rem 1.2rem;border-radius:.8rem;background:var(--soft);border-left:4px solid var(--acc);font-size:.92rem;color:var(--fg)}
+.bar{display:grid;gap:.75rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.25rem}
+select,input[type=search],input[type=text],textarea{width:100%;min-height:2.75rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:6rem;resize:vertical}
+.chk{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:600;color:var(--ink)}
+.chk input{width:1.2rem;height:1.2rem;accent-color:var(--acc)}
+.list{display:grid;gap:.9rem;margin-top:1.2rem}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.fav{flex:none;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.7rem;background:var(--card);color:var(--mut);font-size:1.2rem;cursor:pointer}
+.fav[aria-pressed=true]{color:#fff;background:#1c5a3d;border-color:#1c5a3d}
+.cols{display:grid;gap:1.5rem;margin-top:1.8rem}
+@media(min-width:56rem){.cols{grid-template-columns:22rem 1fr;align-items:start}}
+form .f{margin-bottom:.9rem}
+.msg{margin-top:1rem;padding:.9rem 1rem;border-radius:.7rem;font-size:.92rem}
+.msg.err{background:#fbe9e7;color:#7a1f14}
+.msg.ok{background:#e1f0e6;color:#123b2a}
+.mut{color:var(--mut)}
+.banner{background:var(--soft);border-bottom:1px solid var(--line);font-size:.85rem;text-align:center;padding:.5rem 1rem;color:var(--fg)}
+details.add{margin-top:1.5rem}details.add summary{display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.3rem;border-radius:.8rem;background:var(--btn);color:var(--btnfg);font-weight:700;cursor:pointer;list-style:none}details.add summary::-webkit-details-marker{display:none}details.add form{margin-top:1rem;max-width:34rem}.pend{border-left:4px solid var(--gold)}
+footer{margin-top:2rem;background:#123b2a;color:#f7f8f5}
+footer .w{padding-top:2rem;padding-bottom:2rem;display:grid;gap:.6rem;font-size:.9rem;color:rgba(247,248,245,.85)}
+@media(max-width:30rem){.logo span{display:none}nav a{padding:0 .6rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#accueil" aria-label="221 CONNECT, accueil"><b>221</b><span>CONNECT</span></a>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#bibliotheque">Bibliothèque</a><a href="#documents">Documents</a></nav>
+</div></header>
+<p class="banner" role="note"><b>Version de démonstration.</b> Le site n’a pas encore de base de données ni de comptes. Vos annonces de test et vos fichiers restent sur cet appareil.</p>
+
+<main>
+<div id="v-accueil">
+<section class="hero"><div class="w">
+<h1>Ensemble, retrouvons. <span>Ensemble, apprenons.</span></h1>
+<p>221 CONNECT simplifie la recherche de documents perdus et donne accès à des ressources éducatives pour tous les Sénégalais.</p>
+<div class="row"><a class="btn gold" href="#documents">Chercher un document</a><a class="btn line" href="#bibliotheque">Explorer la bibliothèque</a></div>
+</div></section>
+
+<section class="s"><div class="w">
+<h2>Deux services pour avancer ensemble</h2>
+<div class="grid">
+<article class="card big"><h3>Documents perdus et retrouvés</h3><p>Déclarez un document perdu ou trouvé. Une vérification du texte écarte les informations personnelles, puis un rapprochement signale les annonces qui se ressemblent.</p><span class="tag g">Démo interactive</span><div class="row" style="margin-top:1rem"><a class="btn sm" href="#documents">Ouvrir le service</a></div></article>
+<article class="card big"><h3>Bibliothèque éducative</h3><p>Cours, fiches, exercices, corrigés et sujets d’examen, classés par niveau du CI à l’université. Filtrez, cherchez et gardez vos favoris.</p><span class="tag g">Démo interactive</span><div class="row" style="margin-top:1rem"><a class="btn sm" href="#bibliotheque">Ouvrir le service</a></div></article>
+</div></div></section>
+
+<section class="s" style="background:var(--soft)"><div class="w">
+<h2>Comment retrouver un document</h2>
+<ol class="steps">
+<li><b>Déclarez</b><br><span class="mut">Type de document, région, commune et une description sans donnée personnelle.</span></li>
+<li><b>Modération</b><br><span class="mut">Chaque annonce est relue avant d’être publiée.</span></li>
+<li><b>Vérification</b><br><span class="mut">Une correspondance potentielle n’est pas une preuve : on vérifie avant toute restitution.</span></li>
+</ol></div></section>
+
+<section class="s"><div class="w">
+<h2>Pour les 14 régions du Sénégal</h2>
+<p class="lead">Les annonces se filtrent par région, de Dakar à Ziguinchor.</p>
+<ul class="chips" id="regions"></ul>
+<p class="notice">Mode démonstration : les annonces et les ressources affichées sont fictives. La collecte de vrais documents est désactivée.</p>
+</div></section>
+</div>
+
+<div id="v-bibliotheque" hidden>
+<section class="s"><div class="w">
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800">Bibliothèque éducative</h1>
+<p class="lead">Choisissez un niveau et un type de ressource. Les ressources marquées « Exemple fictif » n’ont pas de fichier. Les documents ajoutés par les personnes invitées sont relus avant d’apparaître ici.</p>
+<div class="bar">
+<div><label for="lq">Rechercher</label><input id="lq" type="search" placeholder="Ex. fractions"></div>
+<div><label for="ll">Niveau</label><select id="ll"><option value="">Tous les niveaux</option></select></div>
+<div><label for="lt">Type</label><select id="lt"><option value="">Tous les types</option></select></div>
+<label class="chk"><input id="lf" type="checkbox">Mes favoris</label>
+</div>
+<p class="notice" id="addnote">L’ajout de documents n’est pas disponible pour le moment.</p>
+<div id="addbox" hidden>
+<details class="add"><summary>Ajouter un document</summary>
+<form id="lf2" class="card" novalidate>
+<div class="f"><label for="nt">Titre</label><input id="nt" name="nt" type="text" maxlength="120" autocomplete="off"></div>
+<div class="f"><label for="nl">Niveau</label><select id="nl" name="nl"></select></div>
+<div class="f"><label for="nty">Type</label><select id="nty" name="nty"></select></div>
+<div class="f"><label for="nd">Description (facultative)</label><textarea id="nd" name="nd" maxlength="300"></textarea></div>
+<div class="f"><label for="nf">Fichier</label><input id="nf" name="nf" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.txt,.md,.csv"></div>
+<p class="mut" style="margin-bottom:.9rem;font-size:.88rem">PDF, images, texte, Markdown ou CSV, 10 Mo au maximum. Votre document est relu avant d’apparaître dans la bibliothèque. N’ajoutez aucun document d’identité.</p>
+<button class="btn" type="submit">Envoyer pour modération</button>
+<div id="nmsg" aria-live="polite"></div>
+</form></details></div>
+<div id="modbox" hidden><h2 style="font-size:1.25rem;margin-top:2rem">Documents à modérer</h2><p id="modmsg" role="alert" class="mut"></p><div class="list" id="mod"></div></div>
+<p class="mut" id="lcount" role="status" style="margin-top:1rem"></p>
+<div class="list" id="lres"></div>
+</div></section>
+</div>
+
+<div id="v-documents" hidden>
+<section class="s"><div class="w">
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800">Documents perdus et retrouvés</h1>
+<p class="notice">Mode démonstration : les annonces affichées sont fictives. La collecte de vrais documents est désactivée. N’écrivez aucune information personnelle.</p>
+<div class="cols">
+<form id="df" class="card" novalidate>
+<h2 style="font-size:1.25rem;margin-bottom:1rem">Déclarer un document</h2>
+<div class="f"><label for="fs">Situation</label><select id="fs" name="s"><option value="perdu">J’ai perdu un document</option><option value="trouvé">J’ai trouvé un document</option></select></div>
+<div class="f"><label for="ft">Type de document</label><select id="ft" name="t"></select></div>
+<div class="f"><label for="fr">Région</label><select id="fr" name="r"></select></div>
+<div class="f"><label for="fc">Commune</label><input id="fc" name="c" type="text" autocomplete="off" placeholder="Ex. Médina"></div>
+<div class="f"><label for="fd">Description</label><textarea id="fd" name="d" maxlength="300" placeholder="Lieu, étui, couleur, circonstances. Sans nom, numéro ni date."></textarea></div>
+<button class="btn" type="submit">Publier l’annonce de test</button>
+<div id="dmsg" aria-live="polite"></div>
+</form>
+<div>
+<div class="bar" style="margin-top:0">
+<div><label for="as">Situation</label><select id="as"><option value="">Perdus et trouvés</option><option value="perdu">Perdus</option><option value="trouvé">Trouvés</option></select></div>
+<div><label for="ar">Région</label><select id="ar"><option value="">Toutes les régions</option></select></div>
+<div><label for="at">Type</label><select id="at"><option value="">Tous les types</option></select></div>
+</div>
+<p class="mut" id="acount" role="status" style="margin-top:1rem"></p>
+<div class="list" id="ares"></div>
+<div class="row" style="margin-top:1rem"><button class="btn sm" id="aclear" type="button" style="background:var(--soft);color:var(--ink)">Effacer mes annonces de test</button></div>
+</div>
+</div></div></section>
+</div>
+</main>
+
+<footer><div class="w"><p>Mode démonstration : les annonces affichées sont fictives. La collecte de vrais documents est désactivée.</p><p>Aucune donnée n’est envoyée à un serveur : tout reste dans votre navigateur.</p><p id="yr"></p></div></footer>
+
+<script>
+const REG=["Dakar","Diourbel","Fatick","Kaffrine","Kaolack","Kédougou","Kolda","Louga","Matam","Saint-Louis","Sédhiou","Tambacounda","Thiès","Ziguinchor"];
+const LV=["CI","CP","CE1","CE2","CM1","CM2","6e","5e","4e","3e","Seconde","Première","Terminale","Licence","Master","Doctorat"];
+const TY=["Cours","Fiches de révision","Exercices","Corrigés","Sujets d’examen","Travaux pratiques","Mémoires autorisés","Guides pédagogiques"];
+const DT=["Carte nationale d’identité","Passeport","Permis de conduire","Carte d’étudiant","Carte professionnelle","Autre document autorisé"];
+const R=[["Les fractions simples","CM2",1],["La conjugaison au présent","CE2",2],["Le théorème de Pythagore","4e",0],["Annales de mathématiques du BFEM","3e",3],["Les fonctions affines","Seconde",2],["Méthode de la dissertation","Terminale",7],["Sujet de sciences physiques, série S1","Terminale",4],["Introduction au droit civil","Licence",0]].map(r=>({n:r[0],l:r[1],t:TY[r[2]]}));
+const A=[
+{s:"perdu",t:0,r:"Dakar",c:"Médina",d:"Perdue dans un taxi, étui en plastique bleu."},
+{s:"trouvé",t:0,r:"Dakar",c:"Médina",d:"Trouvée devant une pharmacie, étui plastique bleu."},
+{s:"trouvé",t:1,r:"Thiès",c:"Centre-ville",d:"Trouvé sur un banc près de la gare routière."},
+{s:"perdu",t:3,r:"Saint-Louis",c:"Centre-ville",d:"Perdue près de l’université, porte-cartes noir."},
+{s:"trouvé",t:2,r:"Kaolack",c:"Centre-ville",d:"Trouvé au marché, pochette grise."}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const opts=(el,a)=>{el.insertAdjacentHTML("beforeend",a.map((x,i)=>`<option value="${typeof x==="string"&&el.dataset.idx==null?esc(x):i}">${esc(x)}</option>`).join(""))};
+["#ll"].forEach(s=>opts($(s),LV));opts($("#lt"),TY);opts($("#ar"),REG);
+$("#at").dataset.idx="1";opts($("#at"),DT);$("#ft").dataset.idx="1";opts($("#ft"),DT);opts($("#fr"),REG);
+$("#regions").innerHTML=REG.map(r=>`<li>${r}</li>`).join("");
+$("#yr").textContent="© "+new Date().getFullYear()+" 221 CONNECT";
+
+const VIEWS=["accueil","bibliotheque","documents"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
+VIEWS.forEach(n=>{$("#v-"+n).hidden=n!==v});
+document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+
+let extra=[],CAN=false,ME=null,SUB=[],APP=[];
+let fav=st.get("c221-fav",[]);
+function lib(){const q=norm($("#lq").value),l=$("#ll").value,t=$("#lt").value,o=$("#lf").checked;
+const rows=R.map((r,i)=>({r,i})).concat(extra.map(r=>({r,i:"d:"+r.id}))).filter(({r,i})=>(!l||r.l===l)&&(!t||r.t===t)&&(!q||norm(r.n).includes(q))&&(!o||fav.includes(i)));
+$("#lcount").textContent=rows.length+(rows.length>1?" ressources":" ressource");
+$("#lres").innerHTML=rows.map(({r,i})=>`<article class="card item"><div><h3>${esc(r.n)}</h3><p>${esc(r.l)} · ${esc(r.t)}</p>${bits(r)}</div><button class="fav" data-i="${i}" aria-pressed="${fav.includes(i)}" aria-label="Favori : ${esc(r.n)}">♥</button></article>`).join("")||`<p class="mut">Aucune ressource ne correspond. Essayez un autre niveau ou un autre type.</p>`}
+["lq","ll","lt","lf"].forEach(id=>$("#"+id).addEventListener("input",lib));
+$("#lres").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const i=/^\d+$/.test(b.dataset.i)?+b.dataset.i:b.dataset.i;fav=fav.includes(i)?fav.filter(x=>x!==i):fav.concat(i);st.set("c221-fav",fav);lib()});
+lib();
+
+const words=s=>new Set(norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>=4));
+function score(a,b){let n=(a.t===b.t?40:0)+(a.r===b.r?30:0)+(norm(a.c)===norm(b.c)?10:0);
+const x=words(a.d),y=words(b.d),i=[...x].filter(w=>y.has(w)).length,u=new Set([...x,...y]).size;return Math.round(n+(u?20*i/u:0))}
+function sensitive(t){const r=[];
+if(/\d(?:[\s.\-]?\d){5,}/.test(t))r.push("un numéro");
+if(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b/.test(t))r.push("une date");
+if(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t))r.push("une adresse e-mail");
+if(/(n[ée]e? le|date de naissance|signature|adresse|domicili|t[ée]l[ée]phone|empreinte)/i.test(t))r.push("un mot réservé aux données personnelles");
+return r}
+let mine=st.get("c221-mine",[]);
+const card=(a,m)=>`<article class="card"><h3>${esc(DT[a.t])}</h3><p>${esc(a.r)}, ${esc(a.c)}</p><p style="color:var(--fg)">${esc(a.d)}</p><span class="tag ${a.s==="perdu"?"g":"v"}">${a.s==="perdu"?"Perdu":"Trouvé"}</span> <span class="tag">${a.mine?"Votre annonce, en attente de modération":"Annonce fictive"}</span>${m?`<p style="margin-top:.6rem"><b>Correspondance potentielle : ${m}/100.</b></p>`:""}</article>`;
+function ann(){const s=$("#as").value,r=$("#ar").value,t=$("#at").value;
+const rows=A.concat(mine).filter(a=>(!s||a.s===s)&&(!r||a.r===r)&&(t===""||a.t===+t));
+$("#acount").textContent=rows.length+(rows.length>1?" annonces":" annonce");
+$("#ares").innerHTML=rows.map(a=>card(a)).join("")||`<p class="mut">Aucune annonce pour ces critères. Élargissez la région ou le type.</p>`}
+["as","ar","at"].forEach(id=>$("#"+id).addEventListener("input",ann));ann();
+$("#aclear").addEventListener("click",()=>{mine=[];st.set("c221-mine",mine);$("#dmsg").innerHTML="";ann()});
+$("#df").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+const a={s:f.get("s"),t:+f.get("t"),r:f.get("r"),c:String(f.get("c")).trim(),d:String(f.get("d")).trim(),mine:1},err=[];
+if(a.c.length<2)err.push("Indiquez la commune.");
+if(a.d.length<10)err.push("Décrivez le document en au moins 10 caractères.");
+const sens=sensitive(a.c+" "+a.d);
+if(sens.length)err.push("Le texte semble contenir "+sens.join(", ")+". Retirez-le : seule une description générale est publique.");
+const box=$("#dmsg");
+if(err.length){box.innerHTML=`<div class="msg err" role="alert">${err.map(esc).join("<br>")}</div>`;return}
+const m=A.concat(mine).filter(o=>o.s!==a.s).map(o=>({o,v:score(a,o)})).filter(x=>x.v>=70).sort((p,q)=>q.v-p.v);
+mine=mine.concat(a);st.set("c221-mine",mine);e.target.reset();ann();
+box.innerHTML=`<div class="msg ok">Annonce de test enregistrée. Elle est en attente de modération.</div>`+(m.length?`<div class="list"><p><b>Annonces qui ressemblent à la vôtre</b></p>${m.map(x=>card(x.o,x.v)).join("")}<p class="mut">Correspondance potentielle : ce n’est pas une preuve de propriété. Une vérification est nécessaire avant toute restitution.</p></div>`:`<p class="mut" style="margin-top:.8rem">Aucune annonce ne correspond pour l’instant.</p>`)});
+const OBJ={};let LOCAL=false;const bu=a=>OBJ[a]||"/_blob/"+a;
+function localRuntime(){
+const K="c221-db",load=()=>st.get(K,{library:{},submissions:{}}),subs=[];
+const snap=c=>({docs:Object.entries(load()[c]||{}).map(([id,v])=>({id,data:()=>v}))});
+const put=(c,id,v)=>{const d=load();d[c]=d[c]||{};if(v===null)delete d[c][id];else d[c][id]=v;st.set(K,d);subs.filter(x=>x.c===c).forEach(x=>x.cb(snap(c)))};
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("c221",1);r.onupgradeneeded=()=>r.result.createObjectStore("b",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const bs=async(m,f)=>{const d=await idb();return new Promise((ok,ko)=>{const t=d.transaction("b",m),r=f(t.objectStore("b"));t.oncomplete=()=>ok(r.result);t.onerror=()=>ko(t.error)})};
+return{db:{collection:c=>({onSnapshot(cb){subs.push({c,cb});setTimeout(()=>cb(snap(c)),0);return()=>{}},add:async d=>{put(c,rid(),d)}}),doc:p=>{const[c,id]=p.split("/");return{set:async d=>put(c,id,d),delete:async()=>put(c,id,null)}}},
+as:{upload:async f=>{const id=rid();await bs("readwrite",s=>s.put({id,blob:f}));OBJ[id]=URL.createObjectURL(f);return{id}},delete:async id=>{await bs("readwrite",s=>s.delete(id));delete OBJ[id]}},
+us:{can:async()=>true,id:async()=>"local",canEdit:async()=>true},
+init:async()=>{try{(await bs("readonly",s=>s.getAll())).forEach(r=>{OBJ[r.id]=URL.createObjectURL(r.blob)})}catch(e){}}}}
+function bits(r){if(!r.id)return`<span class="tag">Exemple fictif, sans fichier</span>`;
+return(r.pend?`<span class="tag g">En attente de modération</span>`:`<span class="tag v">Document ajouté${LOCAL?" (sur cet appareil)":""}</span>`)+(r.desc?`<p>${esc(r.desc)}</p>`:"")+`<p style="margin-top:.4rem"><a href="${r.url}" target="_blank" rel="noopener">Ouvrir le fichier</a></p>`}
+opts($("#nl"),LV);opts($("#nty"),TY);
+const OKX=["pdf","jpg","jpeg","png","webp","txt","md","csv"];
+(async()=>{
+let db=null,as=null,us=null;
+try{[db,as,us]=await Promise.all([window.claude.use("db"),window.claude.use("assets"),window.claude.use("user")])}catch(e){}
+if(!db||!as){const L=localRuntime();await L.init();db=L.db;as=L.as;us=L.us;LOCAL=true}
+const w=us?await us.can("data.write"):null;
+if(w===false){$("#addnote").textContent="Votre accès est en lecture seule : vous pouvez consulter la bibliothèque, pas y ajouter de documents.";return}
+if(us){try{ME=await us.id();CAN=await us.canEdit()}catch(e){}}
+$("#addnote").hidden=true;$("#addbox").hidden=false;
+if(LOCAL){$("#lf2 .mut").textContent="Démonstration : le fichier reste sur cet appareil, dans ce navigateur. Il n’est ni envoyé ni partagé. PDF, images, texte, Markdown ou CSV, 10 Mo au maximum. N’ajoutez aucun document d’identité.";$("#modbox h2").textContent="Documents à modérer (démonstration sur cet appareil)"}
+const toX=(d,pend)=>{const v=d.data()||{};return{id:d.id,n:String(v.title||""),l:String(v.level||""),t:String(v.type||""),desc:String(v.desc||""),url:bu(v.asset),pend,ok:/^[0-9a-f]{32}$/.test(String(v.asset))}};
+function mod(){const box=$("#modbox");box.hidden=!CAN;if(!CAN)return;
+$("#mod").innerHTML=SUB.map(d=>{const v=d.data()||{},k=/^[0-9a-f]{32}$/.test(String(v.asset));return`<article class="card pend"><h3>${esc(v.title||"")}</h3><p>${esc(v.level||"")} · ${esc(v.type||"")}</p><p style="color:var(--fg)">${esc(v.desc||"")}</p>${k?`<p><a href="${bu(v.asset)}" target="_blank" rel="noopener">Voir le fichier ${esc(v.name||"")}</a></p>`:""}<div class="row" style="margin-top:.8rem"><button class="btn sm" data-ok="${esc(d.id)}">Approuver</button><button class="btn sm" data-no="${esc(d.id)}" style="background:var(--soft);color:var(--ink)">Refuser</button></div></article>`}).join("")||`<p class="mut">Aucun document à modérer.</p>`}
+const sync=()=>{extra=APP.map(d=>toX(d,0)).concat(SUB.filter(d=>(d.data()||{}).by===ME).map(d=>toX(d,1))).filter(x=>x.ok);lib();mod()};
+db.collection("library").onSnapshot(s=>{APP=s.docs;sync()},()=>{});
+db.collection("submissions").onSnapshot(s=>{SUB=s.docs;sync()},()=>{});
+$("#lf2").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,box=$("#nmsg"),title=f.nt.value.trim(),desc=f.nd.value.trim(),file=f.nf.files[0],err=[];
+if(title.length<3)err.push("Donnez un titre d’au moins 3 caractères.");
+if(!file)err.push("Choisissez un fichier.");else{if(!OKX.includes((file.name.split(".").pop()||"").toLowerCase()))err.push("Format non accepté. Utilisez PDF, JPG, PNG, WebP, TXT, MD ou CSV.");if(file.size>10485760)err.push("Le fichier dépasse 10 Mo.")}
+const sens=sensitive(title+" "+desc);if(sens.length)err.push("Le texte semble contenir "+sens.join(", ")+". Retirez-le.");
+if(err.length){box.innerHTML=`<div class="msg err" role="alert">${err.map(esc).join("<br>")}</div>`;return}
+const btn=f.querySelector("button");btn.disabled=true;box.innerHTML=`<div class="msg ok">Envoi en cours…</div>`;
+try{const up=await as.upload(file);await db.collection("submissions").add({title,level:f.nl.value,type:f.nty.value,desc,asset:up.id,by:ME||"",name:file.name});f.reset();box.innerHTML=`<div class="msg ok">Merci. Votre document est en attente de modération.</div>`}
+catch(x){box.innerHTML=`<div class="msg err" role="alert">${esc((x&&x.message)||"L’envoi a échoué. Réessayez.")}</div>`}
+btn.disabled=false});
+$("#mod").addEventListener("click",async e=>{const b=e.target.closest("[data-ok],[data-no]");if(!b)return;const ok=b.hasAttribute("data-ok"),id=b.dataset.ok||b.dataset.no,d=SUB.find(x=>x.id===id);if(!d)return;
+try{if(ok){await db.doc("library/"+id).set({...d.data()});await db.doc("submissions/"+id).delete()}else{await db.doc("submissions/"+id).delete();try{await as.delete(String(d.data().asset))}catch(x){}}$("#modmsg").textContent=""}
+catch(x){$("#modmsg").textContent="L’action a échoué : "+((x&&x.message)||"réessayez.")}});
+})();
+</script>
+</body>
+</html>
